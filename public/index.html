@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM Ultimate | Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-light">
+  <div class="container min-vh-100 d-flex align-items-center justify-content-center py-4">
+    <div class="row w-100 justify-content-center">
+      <div class="col-lg-10">
+        <div class="card shadow-lg border-0 overflow-hidden auth-card">
+          <div class="row g-0">
+            <div class="col-lg-6 p-4 p-md-5 crm-gradient text-white d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge bg-white text-dark mb-3">CRM Ultimate Firebase</span>
+                <h1 class="display-6 fw-bold">ระบบจัดการลูกค้าแบบครบฟังก์ชัน</h1>
+                <p class="lead opacity-75">ลูกค้า, พนักงาน, กราฟ Dashboard, Call Log, File Upload, Google Map, Notification และสิทธิ์ Admin/Employee</p>
+              </div>
+              <div class="small opacity-75">
+                รองรับการพัฒนาต่อใน VS Code และเชื่อม Firebase Auth, Firestore, Storage, Functions
+              </div>
+            </div>
+            <div class="col-lg-6 p-4 p-md-5 bg-white">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3 m-0">เข้าสู่ระบบ</h2>
+                <a href="register.html" class="btn btn-outline-primary btn-sm">สมัครสมาชิก</a>
+              </div>
+              <form id="loginForm" class="needs-validation" novalidate>
+                <div class="mb-3">
+                  <label class="form-label">Username หรือ Email</label>
+                  <input id="loginIdentifier" class="form-control" placeholder="เช่น ฝ่ายขาย01 หรือ user@email.com" required>
+                  <div class="invalid-feedback">กรอก Username หรือ Email</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <div class="input-group">
+                    <input id="loginPassword" type="password" class="form-control" required>
+                    <button class="btn btn-outline-secondary" type="button" id="toggleLoginPassword"><i class="bi bi-eye"></i></button>
+                    <div class="invalid-feedback">กรอกรหัสผ่าน</div>
+                  </div>
+                </div>
+                <button class="btn btn-primary w-100 py-2" type="submit">Login</button>
+              </form>
+
+              <div class="divider my-4">หรือ</div>
+
+              <div class="alert alert-info mb-0 small">
+                <strong>หมายเหตุ:</strong> หลังสมัครสมาชิกครั้งแรก ให้เข้า Firestore แล้วตั้ง role เป็น <code>admin</code> สำหรับผู้ดูแลระบบคนแรก
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

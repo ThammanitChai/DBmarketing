@@ -1,0 +1,113 @@
+:root {
+  --crm-primary: #4f46e5;
+  --crm-secondary: #7c3aed;
+  --crm-surface: #ffffff;
+  --crm-soft: #f3f4f6;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.crm-gradient {
+  background: linear-gradient(135deg, var(--crm-primary), var(--crm-secondary));
+}
+
+.auth-card {
+  border-radius: 1.5rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #6c757d;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #dee2e6;
+}
+.divider::before { margin-right: 1rem; }
+.divider::after { margin-left: 1rem; }
+
+.app-body {
+  background: #f8fafc;
+}
+
+.dashboard-stat {
+  border-radius: 1.25rem;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.stack-list {
+  display: grid;
+  gap: .75rem;
+}
+
+.stack-item {
+  padding: 1rem;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+}
+
+.map-preview {
+  min-height: 260px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.map-preview iframe {
+  width: 100%;
+  min-height: 260px;
+  border: 0;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+}
+
+.customer-avatar {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: .85rem;
+  background: #e5e7eb;
+}
+
+.gallery-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .35rem .65rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: var(--crm-primary);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.table thead th {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .stat-number {
+    font-size: 1.6rem;
+  }
+  .navbar .badge {
+    width: 100%;
+  }
+}
