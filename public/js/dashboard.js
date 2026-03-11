@@ -1,19 +1,17 @@
 import { auth, db, storage } from './firebase-config.js';
-import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js';
+import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.4/firebase-auth.js';
 import {
   addDoc,
   collection,
   deleteDoc,
   doc,
   getDoc,
-  getDocs,
   limit,
   onSnapshot,
   orderBy,
   query,
   serverTimestamp,
   updateDoc,
-  where
 } from 'https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js';
 import {
   deleteObject,
@@ -44,6 +42,7 @@ const callCustomerId = document.getElementById('callCustomerId');
 const callLogList = document.getElementById('callLogList');
 const notificationList = document.getElementById('notificationList');
 const historyList = document.getElementById('historyList');
+const logoutBtn = document.getElementById('logoutBtn');
 
 const statCustomers = document.getElementById('statCustomers');
 const statActive = document.getElementById('statActive');
@@ -503,3 +502,15 @@ onAuthStateChanged(auth, async (user) => {
   setUserBadge();
   bindRealtime();
 });
+
+
+if (logoutBtn) {
+  logoutBtn.addEventListener('click', async () => {
+    try {
+      await signOut(auth);
+      window.location.href = 'index.html';
+    } catch (error) {
+      showError(error);
+    }
+  });
+}

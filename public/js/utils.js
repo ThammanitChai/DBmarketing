@@ -1,9 +1,29 @@
+export function translateFirebaseError(error) {
+  const code = error?.code || '';
+  const fallback = error?.message || 'กรุณาลองใหม่อีกครั้ง';
+
+  const map = {
+    'auth/email-already-in-use': 'อีเมลนี้ถูกใช้งานแล้ว',
+    'auth/invalid-email': 'รูปแบบอีเมลไม่ถูกต้อง',
+    'auth/weak-password': 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร',
+    'auth/invalid-credential': 'อีเมล/Username หรือรหัสผ่านไม่ถูกต้อง',
+    'auth/user-not-found': 'ไม่พบบัญชีผู้ใช้นี้',
+    'auth/wrong-password': 'รหัสผ่านไม่ถูกต้อง',
+    'auth/operation-not-allowed': 'ยังไม่ได้เปิดใช้งาน Email/Password ใน Firebase Authentication',
+    'auth/api-key-not-valid': 'Firebase API Key ไม่ถูกต้อง กรุณาตรวจสอบ firebase-config.js',
+    'permission-denied': 'คุณไม่มีสิทธิ์เข้าถึงข้อมูลนี้ หรือยังไม่ได้สร้าง Firestore/Storage rules ให้ถูกต้อง',
+    'unavailable': 'บริการ Firebase ยังไม่พร้อมใช้งานในขณะนี้',
+  };
+
+  return map[code] || fallback;
+}
+
 export function showError(error) {
   console.error(error);
   Swal.fire({
     icon: 'error',
     title: 'เกิดข้อผิดพลาด',
-    text: error?.message || 'กรุณาลองใหม่อีกครั้ง'
+    text: translateFirebaseError(error)
   });
 }
 
@@ -20,6 +40,7 @@ export function showSuccess(message) {
 export function formatDateTime(value) {
   if (!value) return '-';
   const date = value?.toDate ? value.toDate() : new Date(value);
+  if (Number.isNaN(date.getTime())) return '-';
   return new Intl.DateTimeFormat('th-TH', {
     dateStyle: 'medium',
     timeStyle: 'short'
